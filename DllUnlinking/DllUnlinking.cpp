@@ -1,5 +1,5 @@
 // DllUnlinking.cpp : Enumerate loaded modules by walking the PEB (current process).
-// This file provides a PEB-based enumerator for both x86 and x64 builds.
+// This file provides a PEB based enumerator for both x86 and x64 builds.
 // Note: Hiding/unlinking DLLs from the PEB is not implemented for safety reasons.
 
 #include <windows.h>
@@ -7,7 +7,7 @@
 #include <intrin.h>
 
 // Local copies of minimal list and Unicode string structures.
-// Use uniquely-named types to avoid conflicts with platform headers while
+// Use uniquely named types to avoid conflicts with platform headers while
 // preserving the r_MY_LIST_ENTRYequired memory layout.
 typedef struct _MY_LIST_ENTRY {
     struct _MY_LIST_ENTRY* Flink;
@@ -17,7 +17,7 @@ typedef struct _MY_LIST_ENTRY {
 typedef struct _MY_UNICODE_STRING {
     USHORT Length;
     USHORT MaximumLength;
-    const wchar_t* Buffer; // allow const string literals
+    const wchar_t* Buffer;
 } MY_UNICODE_STRING;
 
 typedef struct _PEB_LDR_DATA {
@@ -50,7 +50,7 @@ typedef struct _PEB {
     // ... other fields not required
 } PEB, *PPEB;
 
-// Retrieve PEB for the current process depending on architecture.
+// Retrieve PEB for the current process depending on architecture
 static PPEB GetPeb()
 {
 #if defined(_M_X64)
@@ -74,7 +74,7 @@ static void PrintUnicodeString(const MY_UNICODE_STRING& us)
         std::wcout << L"<empty>";
 }
 
-// Enumerate loaded modules by walking PEB->Ldr->InLoadOrderModuleList for the current process.
+// Enumerate loaded modules by walking PEB->Ldr->InLoadOrderModuleList for the current process
 void EnumerateModulesFromPEB()
 {
 
@@ -83,21 +83,21 @@ void EnumerateModulesFromPEB()
     PPEB peb = GetPeb();
     if (!peb)
     {
-        std::cerr << "Failed to obtain PEB for this architecture.\n";
+        std::cerr << "[!] Failed to obtain PEB for this architecture" << std::endl;
         return;
     }
 
     PPEB_LDR_DATA ldr = peb->Ldr;
     if (!ldr)
     {
-        std::cerr << "PEB->Ldr is null.\n";
+        std::cerr << "[!] PEB->Ldr is null." << std::endl;
         return;
     }
 
     MY_LIST_ENTRY* head = &ldr->InLoadOrderModuleList;
     MY_LIST_ENTRY* cur = head->Flink;
 
-    std::wcout << L"Modules from PEB (InLoadOrderModuleList):\n";
+    std::wcout << L"Modules from PEB (InLoadOrderModuleList):" << std::endl;
     int index = 0;
     while (cur != head && cur != nullptr)
     {
@@ -109,7 +109,7 @@ void EnumerateModulesFromPEB()
             << L" size=" << entry->SizeOfImage << L" name=";       
         PrintUnicodeString(entry->FullDllName);
 
-        std::wcout << L"\n";
+        std::wcout << std::endl;
 
         cur = cur->Flink;
     }

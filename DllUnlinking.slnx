@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="DllUnlinking/DllUnlinking.vcxproj" />
+  <Project Path="DllUnlinking/DllUnlinking.vcxproj" Id="c5dc5af7-970a-4468-be86-73d75f85d518" />
 </Solution>
