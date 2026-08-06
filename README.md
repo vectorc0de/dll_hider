@@ -1,4 +1,4 @@
-# PEB Module Enumerator
+# PEB Module Enumerator (Works over Windows 10 and Windows 11)
 
 
 ## Name
@@ -13,7 +13,7 @@ Enumerates loaded modules by traversing the PEB's loader lists (InLoadOrderModul
 
 - Walks the PEB loader list in-process (x86 or x64 builds).
 - Prints module base address, image size, and full DLL name.
-- Educational example only — does not modify or unlink modules.
+- Educational example only   does not modify or unlink modules.
 
 ## Build
 
@@ -37,7 +37,3 @@ Example:
 ## Safety and disclaimer
 
 This project intentionally omits any functionality to hide or unlink modules from the PEB. Modifying process internals to hide modules is dangerous and can be used for malicious purposes. This repository provides a read-only educational example only.
-
-## License
-
-MIT License — see LICENSE file (not included).
